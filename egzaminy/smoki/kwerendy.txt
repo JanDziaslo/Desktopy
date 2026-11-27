@@ -1,0 +1,15 @@
+kw1
+
+SELECT nazwa, dlugosc, szerokosc from smok WHERE pochodzenie='polska';
+
+kw2
+
+SELECT DISTINCT pochodzenie from smok ORDER BY pochodzenie ASC;
+
+kw3
+
+SELECT rok, AVG(dlugosc) as "Średnia długość" from parada join udzial on parada.id=udzial.id_parada join smok on udzial.id_smok = smok.id WHERE rok > 2005 GROUP BY rok;
+
+kw4
+
+ALTER TABLE `parada` ADD `parada` TEXT AFTER `atrakcje`;
