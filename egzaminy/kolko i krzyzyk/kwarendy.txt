@@ -1,0 +1,16 @@
+kw1
+
+SELECT nazwa, potrzebne FROM grytowarzyskie where liczbagraczy > 4;
+
+kw2
+
+SELECT AVG(czasRozgrywki) as "średnia w minutach" from grytowarzyskie where liczbaGraczy = 2;
+
+kw3
+
+SELECT nazwa FROM grytowarzyskie WHERE czasRozgrywki = (SELECT MAX(czasRozgrywki) FROM grytowarzyskie);
+
+kw4
+
+SELECT nazwa FROM grytowarzyskie where potrzebne like 'karty%' and liczbaGraczy < 4;
+

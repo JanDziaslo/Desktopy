@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Gra</title>
+    <link rel="stylesheet" href="styl.css">
+</head>
+<body>
+    <header>
+        <h1>Zagraj w kółko i krzyżyk</h1>
+    </header>
+    
+    <main>
+        <section id="lewy">
+            <h2>Gra kółko</h2>
+        </section>
+
+        <section id="srodek">
+            <table>
+                <tr>
+                    <td><img src="pliki8/nic.png" alt="nic" onclick="skrypt(1)" id="ob1"></td>
+                    <td><img src="pliki8/nic.png" alt="nic" onclick="skrypt(2)" id="ob2"></td>
+                    <td><img src="pliki8/nic.png" alt="nic" onclick="skrypt(3)" id="ob3"></td>
+                </tr>
+                <tr>
+                    <td><img src="pliki8/nic.png" alt="nic" onclick="skrypt(4)" id="ob4"></td>
+                    <td><img src="pliki8/nic.png" alt="nic" onclick="skrypt(5)" id="ob5"></td>
+                    <td><img src="pliki8/nic.png" alt="nic" onclick="skrypt(6)" id="ob6"></td>
+                </tr>
+                <tr>
+                    <td><img src="pliki8/nic.png" alt="nic" onclick="skrypt(7)" id="ob7"></td>
+                    <td><img src="pliki8/nic.png" alt="nic" onclick="skrypt(8)" id="ob8"></td>
+                    <td><img src="pliki8/nic.png" alt="nic" onclick="skrypt(9)" id="ob9"></td>
+                </tr>
+            </table>
+        </section>
+
+        <section id="prawy">
+            <h2>Gra krzyżyk</h2>
+        </section>
+    </main>
+    
+    <footer>
+        <a href="https://pl.battleship-game.org/" target="_blank">Zagraj w statki</a>
+        <p>Grę opracował: Jan Dziąsło</p>
+    </footer>
+</body>
+<script>
+    // piekny kod 
+    let gracz = 'o';
+    var kolko = document.getElementById("lewy")
+    var krzyzyk = document.getElementById("prawy")
+
+    var pole1 = document.getElementById("ob1")
+    var pole2 = document.getElementById("ob2")
+    var pole3 = document.getElementById("ob3")
+    var pole4 = document.getElementById("ob4")
+    var pole5 = document.getElementById("ob5")
+    var pole6 = document.getElementById("ob6")
+    var pole7 = document.getElementById("ob7")
+    var pole8 = document.getElementById("ob8")
+    var pole9 = document.getElementById("ob9")
+
+    function skrypt(obrazek) {
+        if (gracz === 'o') {
+
+            if (obrazek === 1) {
+                if (!pole1.src.includes("pliki8/nic.png")){
+                    return
+                }
+                pole1.setAttribute("src", "pliki8/" + gracz + ".png")
+                gracz = 'x';
+                krzyzyk.style.visibility="visible"
+                kolko.style.visibility="hidden"
+
+            }
+            if (obrazek === 2) {
+                if (!pole2.src.includes("pliki8/nic.png")){
+                    return
+                }
+                pole2.setAttribute("src", "pliki8/" + gracz + ".png")
+                gracz = 'x';
+                krzyzyk.style.visibility="visible"
+                kolko.style.visibility="hidden"
+
+            }
+            if (obrazek === 3) {
+                if (!pole3.src.includes("pliki8/nic.png")){
+                    return
+                }
+                pole3.setAttribute("src", "pliki8/" + gracz + ".png")
+                gracz = 'x';
+                krzyzyk.style.visibility="visible"
+                kolko.style.visibility="hidden"
+
+            }
+            if (obrazek === 4) {
+                if (!pole4.src.includes("pliki8/nic.png")){
+                    return
+                }
+                pole4.setAttribute("src", "pliki8/" + gracz + ".png")
+                gracz = 'x';
+                krzyzyk.style.visibility="visible"
+                kolko.style.visibility="hidden"
+
+            }
+            if (obrazek === 5) {
+                if (!pole5.src.includes("pliki8/nic.png")){
+                    return
+                }
+                pole5.setAttribute("src", "pliki8/" + gracz + ".png")
+                gracz = 'x';
+                krzyzyk.style.visibility="visible"
+                kolko.style.visibility="hidden"
+
+            }
+            if (obrazek === 6) {
+                if (!pole6.src.includes("pliki8/nic.png")){
+                    return
+                }
+                pole6.setAttribute("src", "pliki8/" + gracz + ".png")
+                gracz = 'x';
+                krzyzyk.style.visibility="visible"
+                kolko.style.visibility="hidden"
+
+            }
+            if (obrazek === 7) {
+                if (!pole7.src.includes("pliki8/nic.png")){
+                    return
+                }
+                pole7.setAttribute("src", "pliki8/" + gracz + ".png")
+                gracz = 'x';
+                krzyzyk.style.visibility="visible"
+                kolko.style.visibility="hidden"
+
+            }
+            if (obrazek === 8) {
+                if (!pole8.src.includes("pliki8/nic.png")){
+                    return
+                }
+                pole8.setAttribute("src", "pliki8/" + gracz + ".png")
+                gracz = 'x';
+                krzyzyk.style.visibility="visible"
+                kolko.style.visibility="hidden"
+
+            }
+            if (obrazek === 9) {
+                if (!pole9.src.includes("pliki8/nic.png")){
+                    return
+                }
+                pole9.setAttribute("src", "pliki8/" + gracz + ".png")
+                gracz = 'x';
+                krzyzyk.style.visibility="visible"
+                kolko.style.visibility="hidden"
+
+            }
+        } else if (gracz === 'x') {
+
+            if (obrazek === 1) {
+                if (!pole1.src.includes("pliki8/nic.png")){
+                    return
+                }
+                pole1.setAttribute("src", "pliki8/" + gracz + ".png")
+                gracz = 'o';
+                krzyzyk.style.visibility="hidden"
+                kolko.style.visibility="visible"
+
+            }
+            if (obrazek === 2) {
+                if (!pole2.src.includes("pliki8/nic.png")){
+                    return
+                }
+                pole2.setAttribute("src", "pliki8/" + gracz + ".png")
+                gracz = 'o';
+                krzyzyk.style.visibility="hidden"
+                kolko.style.visibility="visible"
+
+            }
+            if (obrazek === 3) {
+                if (!pole3.src.includes("pliki8/nic.png")){
+                    return
+                }
+                pole3.setAttribute("src", "pliki8/" + gracz + ".png")
+                gracz = 'o';
+                krzyzyk.style.visibility="hidden"
+                kolko.style.visibility="visible"
+
+            }
+            if (obrazek === 4) {
+                if (!pole4.src.includes("pliki8/nic.png")){
+                    return
+                }
+                pole4.setAttribute("src", "pliki8/" + gracz + ".png")
+                gracz = 'o';
+                krzyzyk.style.visibility="hidden"
+                kolko.style.visibility="visible"
+
+            }
+            if (obrazek === 5) {
+                if (!pole5.src.includes("pliki8/nic.png")){
+                    return
+                }
+                pole5.setAttribute("src", "pliki8/" + gracz + ".png")
+                gracz = 'o';
+                krzyzyk.style.visibility="hidden"
+                kolko.style.visibility="visible"
+
+            }
+            if (obrazek === 6) {
+                if (!pole6.src.includes("pliki8/nic.png")){
+                    return
+                }
+                pole6.setAttribute("src", "pliki8/" + gracz + ".png")
+                gracz = 'o';
+                krzyzyk.style.visibility="hidden"
+                kolko.style.visibility="visible"
+
+            }
+            if (obrazek === 7) {
+                if (!pole7.src.includes("pliki8/nic.png")){
+                    return
+                }
+                pole7.setAttribute("src", "pliki8/" + gracz + ".png")
+                gracz = 'o';
+                krzyzyk.style.visibility="hidden"
+                kolko.style.visibility="visible"
+
+            }
+            if (obrazek === 8) {
+                if (!pole8.src.includes("pliki8/nic.png")){
+                    return
+                }
+                pole8.setAttribute("src", "pliki8/" + gracz + ".png")
+                gracz = 'o';
+                krzyzyk.style.visibility="hidden"
+                kolko.style.visibility="visible"
+
+            }
+            if (obrazek === 9) {
+                if (!pole9.src.includes("pliki8/nic.png")){
+                    return
+                }
+                pole9.setAttribute("src", "pliki8/" + gracz + ".png")
+                gracz = 'o';
+                krzyzyk.style.visibility="hidden"
+                kolko.style.visibility="visible"
+
+            }
+        }
+    }
+</script>
+</html>
