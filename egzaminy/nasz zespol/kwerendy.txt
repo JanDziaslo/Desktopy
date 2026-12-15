@@ -1,0 +1,15 @@
+kw1
+
+SELECT COUNT(*) pensja from pracownicy GROUP by pensja ORDER BY pensja DESC;
+
+kw2
+
+SELECT imie, nazwisko, nazwa from pracownicy join stanowiska on pracownicy.stanowiska_id=stanowiska.id where staz > 10;
+
+kw3
+
+SELECT nazwisko, pensja from pracownicy WHERE staz BETWEEN 10 and 20;
+
+kw4
+
+ALTER TABLE `stanowiska` ADD `minPensja` INT AFTER `nazwa`;
