@@ -1,0 +1,72 @@
+* {
+    font-family: Georgia;
+    color: white;
+}
+
+@keyframes padding { 
+  from { padding-left: 50px;} 
+  to   { padding-left: 0px;} 
+}
+
+@keyframes skala { 
+  from { scale: 100%;} 
+  to   { scale: 120%;} 
+}
+
+header, footer {
+    background-color: maroon;
+    text-align: center;
+    padding: 2px;
+}
+
+#lewy, #srodek, #prawy {
+    background-color: lightsalmon;
+    height: 527px;
+    float: left;
+}
+
+#lewy, #prawy {
+    width: 15%;
+}
+
+#srodek {
+    width: 70%;
+}
+
+#mini {
+    background-color: maroon;
+    height: 70%;
+}
+
+button {
+    background-color: lightsalmon;
+    color: maroon;
+    border: 0px;
+    font-size: 400%;
+    display: block;
+    margin: auto;
+    padding-top: 210px;
+}
+
+#mini img {
+    height: 70px;
+    animation-name: padding; 
+    animation-timing-function: linear;
+    animation-duration: 4s; 
+}
+
+#srodek img:hover {
+    animation-name: skala; 
+    animation-timing-function: linear;
+    animation-duration: 5s; 
+}
+
+footer {
+    clear: both;
+}
+
+#srodek {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biuro turystyczne</title>
+    <link rel="stylesheet" href="styl.css">
+</head>
+<body>
+    <header>
+        <h1>Zwiedzamy Polskę</h1>
+    </header>
+
+    <section id="lewy">
+        <button type="button" onclick="poprzedni()">&#60;</button>
+    </section>
+
+    <section id="srodek">
+        <img src="pliki9/1.jpg" alt="Aktywne zdjęcie" id="duzy">
+    </section>
+
+    <section id="prawy">
+        <button type="button" onclick="nastepny()">&#62;</button>
+    </section>
+
+    <section id="mini">
+        <img src="pliki9/1.jpg" alt="Gdańsk">
+        <img src="pliki9/2.jpg" alt="Kraków">
+        <img src="pliki9/3.jpg" alt="Niedzica">
+        <img src="pliki9/4.jpg" alt="Pieniny">
+        <img src="pliki9/5.jpg" alt="Szklarska Poręba">
+        <img src="pliki9/6.jpg" alt="Tatry">
+        <img src="pliki9/7.jpg" alt="Wrocław">
+    </section>
+
+    <footer>
+        <h3>Autorem galerii jest</h3>
+        <p>Jan Dziąsło</p>
+        <a href="http://pixabay.com" target="_blank">Więcej zdjęć</a>
+    </footer>
+
+
+    <script>
+        var srodek = document.getElementById("srodek")
+
+        function poprzedni() {
+            var obrazek_aktualny = document.getElementById("duzy")
+
+            if (duzy.src.includes("pliki9/1.jpg")) {
+                srodek.innerHTML = '<img src="pliki9/7.jpg" alt="Aktywne zdjęcie" id="duzy">'
+            } 
+            else if (duzy.src.includes("pliki9/2.jpg")) {
+                srodek.innerHTML = '<img src="pliki9/1.jpg" alt="Aktywne zdjęcie" id="duzy">'
+            }
+            else if (duzy.src.includes("pliki9/3.jpg")) {
+                srodek.innerHTML = '<img src="pliki9/2.jpg" alt="Aktywne zdjęcie" id="duzy">'
+            }
+            else if (duzy.src.includes("pliki9/4.jpg")) {
+                srodek.innerHTML = '<img src="pliki9/3.jpg" alt="Aktywne zdjęcie" id="duzy">'
+            }
+            else if (duzy.src.includes("pliki9/5.jpg")) {
+                srodek.innerHTML = '<img src="pliki9/4.jpg" alt="Aktywne zdjęcie" id="duzy">'
+            }
+            else if (duzy.src.includes("pliki9/6.jpg")) {
+                srodek.innerHTML = '<img src="pliki9/5.jpg" alt="Aktywne zdjęcie" id="duzy">'
+            }
+            else if (duzy.src.includes("pliki9/7.jpg")) {
+                srodek.innerHTML = '<img src="pliki9/6.jpg" alt="Aktywne zdjęcie" id="duzy">'
+            }
+        }
+
+        function nastepny() {
+            var obrazek_aktualny = document.getElementById("duzy")
+            
+            if (duzy.src.includes("pliki9/1.jpg")) {
+                srodek.innerHTML = '<img src="pliki9/2.jpg" alt="Aktywne zdjęcie" id="duzy">'
+            } 
+            else if (duzy.src.includes("pliki9/2.jpg")) {
+                srodek.innerHTML = '<img src="pliki9/3.jpg" alt="Aktywne zdjęcie" id="duzy">'
+            }
+            else if (duzy.src.includes("pliki9/3.jpg")) {
+                srodek.innerHTML = '<img src="pliki9/4.jpg" alt="Aktywne zdjęcie" id="duzy">'
+            }
+            else if (duzy.src.includes("pliki9/4.jpg")) {
+                srodek.innerHTML = '<img src="pliki9/5.jpg" alt="Aktywne zdjęcie" id="duzy">'
+            }
+            else if (duzy.src.includes("pliki9/5.jpg")) {
+                srodek.innerHTML = '<img src="pliki9/6.jpg" alt="Aktywne zdjęcie" id="duzy">'
+            }
+            else if (duzy.src.includes("pliki9/6.jpg")) {
+                srodek.innerHTML = '<img src="pliki9/7.jpg" alt="Aktywne zdjęcie" id="duzy">'
+            }
+            else if (duzy.src.includes("pliki9/7.jpg")) {
+                srodek.innerHTML = '<img src="pliki9/1.jpg" alt="Aktywne zdjęcie" id="duzy">'
+            }
+        }
+    </script>
+</body>
+</html>
