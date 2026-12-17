@@ -1,0 +1,15 @@
+kw1
+
+SELECT imie, nazwisko, koszt from uczestnicy WHERE zaplacono = 0;
+
+kw2
+
+SELECT AVG(koszt) as "Średni koszt", SUM(koszt) as "Całkowity koszt", COUNT(id) as "Liczba uczestników" from uczestnicy;
+
+kw3
+
+SELECT nazwa, imie, nazwisko, email from wyklady join uczestnicy on wyklady.id=uczestnicy.wyklady_id where zaplacono = 1;
+
+kw4
+
+ALTER TABLE `uczestnicy` DROP `haslo`;
