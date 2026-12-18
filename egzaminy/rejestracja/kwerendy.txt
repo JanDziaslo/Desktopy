@@ -1,0 +1,15 @@
+kw1 
+
+SELECT imie, nazwisko FROM osoby WHERE dataUr > "2000-12-31";
+
+kw2
+
+SELECT DISTINCT miasto from adresy ORDER BY miasto ASC;
+
+kw3
+
+SELECT imie, nazwisko, numer from osoby join telefony on osoby.id=telefony.Osoby_id;
+
+kw4
+
+ALTER TABLE `adresy` ADD `numerMieszkania` INT AFTER `numer`;

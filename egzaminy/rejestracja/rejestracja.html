@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sklep - rejestracja</title>
+    <link rel="stylesheet" href="styl.css">
+</head>
+<body>
+
+    <aside>
+        <img src="pliki8/obraz.png" alt="promocje">
+        <h2>Sprawdź promocje</h2>
+        <table>
+            <tr>
+                <th>co?</th>
+                <th>ile taniej?</th>
+            </tr>
+            <tr>
+                <td>ubrania</td>
+                <td>15%</td>
+            </tr>
+            <tr>
+                <td>buty</td>
+                <td>25%</td>
+            </tr>
+        </table>
+    </aside>
+
+    <header>
+        <h1>Zarejestruj się w sklepie</h1>
+    </header>
+
+    <main>
+        <button type="button" onclick="zmiana(1)">Klient</button>
+        <button type="button" onclick="zmiana(2)">Adres</button>
+        <button type="button" onclick="zmiana(3)">Kontakt</button>
+
+        <div id="blok1">
+            <p>Imię</p>
+            <input type="text" name="imie" id="imie" placeholder="Wpisz dane..." onfocusout="pasek()">
+            <p>Nazwisko</p>
+            <input type="text" name="nazwisko" id="nazwisko" onfocusout="pasek()">
+            <p>Data urodzenia</p>
+            <input type="date" name="data" id="data" onfocusout="pasek()">
+        </div>
+
+        <div id="blok2">
+            <p>Ulica</p>
+            <input type="text" name="ulica" id="ulica" onfocusout="pasek()">
+            <p>Numer</p>
+            <input type="number" name="numer" id="numer" onfocusout="pasek()">
+            <p>Miasto</p>
+            <input type="text" name="miasto" id="miasto" onfocusout="pasek()">
+        </div>
+
+        <div id="blok3">
+            <p>Numer komórkowy</p>
+            <input type="tel" name="telefon" id="telefon" onfocusout="pasek()"><br>
+            <input type="checkbox" name="rodo" id="rodo" onfocusout="pasek()"> <label for="rodo">Akceptuje RODO</label><br>
+            <button type="button" onclick="zatwierdz()">Zatwierdź dane</button>
+        </div>
+    </main>
+
+    <section>
+        <div id="pasek">
+
+        </div>
+    </section>
+
+    <footer>
+        <h4>Rejestrację do sklepu wykonał: Jan Dziąsło</h4>
+    </footer>
+    
+
+    <script>
+        var blok1 = document.getElementById("blok1")
+        var blok2 = document.getElementById("blok2")
+        var blok3 = document.getElementById("blok3")
+
+        var blok_pasek = document.getElementById("pasek")
+        let postep = 4
+
+        function zmiana(nr_przycisku) {
+            if (nr_przycisku === 1) {
+                blok1.style.display = "block"
+                blok2.style.display = "none"
+                blok3.style.display = "none"
+            }
+            else if (nr_przycisku === 2) {
+                blok1.style.display = "none"
+                blok2.style.display = "block"
+                blok3.style.display = "none"
+            }
+            else if (nr_przycisku === 3) {
+                blok1.style.display = "none"
+                blok2.style.display = "none"
+                blok3.style.display = "block"
+            }
+        }
+
+        function pasek() {
+            postep = postep + 12
+            if (postep > 100) {
+                return
+            }
+            else {
+                blok_pasek.style.width = postep + "%"
+            }
+        }
+
+        function zatwierdz() {
+            var imie = document.getElementById("imie").value
+            var nazwisko = document.getElementById("nazwisko").value
+            var data = document.getElementById("data").value
+            var ulica = document.getElementById("ulica").value
+            var numer = document.getElementById("numer").value
+            var miasto = document.getElementById("miasto").value
+            var telefon = document.getElementById("telefon").value
+            var rodo = document.getElementById("rodo").checked
+
+
+            if (rodo === true) {
+                 console.log(imie + ", " + nazwisko + ", " + data + ", " + ulica + ", " + numer + ", " + miasto + ", " + telefon + ", on," ) 
+            }
+            else if (rodo === false) {
+                 console.log(imie + ", " + nazwisko + ", " + data + ", " + ulica + ", " + numer + ", " + miasto + ", " + telefon + ", off," ) 
+            }
+        }
+
+    </script>
+</body>
+</html>
