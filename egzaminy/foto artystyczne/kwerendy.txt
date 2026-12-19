@@ -1,0 +1,15 @@
+kw1
+
+SELECT plik, nr_klienta, liczba_odbitek FROM zamowienia WHERE rodzaj="matowy" and liczba_odbitek > 100;
+
+kw2
+
+SELECT (liczba_odbitek * cena) as "Do zapłaty" FROM zdjecia join zamowienia on zdjecia.rodzaj=zamowienia.rodzaj WHERE nr_klienta=3;
+
+kw3
+
+SELECT SUM(liczba_odbitek) FROM zamowienia WHERE rodzaj = "błyszczący";
+
+kw4
+
+CREATE USER Anna@localhost IDENTIFIED BY "@NNa";

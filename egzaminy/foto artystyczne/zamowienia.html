@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fotografia</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Fotografia artystyczna</h1>
+    </header>
+    <section id="obrazki">
+        <img src="pliki/1.jpg" alt="obrazy do sprzedaży" title="1.jpg">
+        <img src="pliki/2.jpg" alt="obrazy do sprzedaży" title="2.jpg">
+        <img src="pliki/3.jpg" alt="obrazy do sprzedaży" title="3.jpg">
+        <img src="pliki/4.jpg" alt="obrazy do sprzedaży" title="4.jpg">
+        <img src="pliki/5.jpg" alt="obrazy do sprzedaży" title="5.jpg">
+        <img src="pliki/6.jpg" alt="obrazy do sprzedaży" title="6.jpg">
+        <img src="pliki/7.jpg" alt="obrazy do sprzedaży" title="7.jpg">
+        <img src="pliki/8.jpg" alt="obrazy do sprzedaży" title="8.jpg">
+        <img src="pliki/9.jpg" alt="obrazy do sprzedaży" title="9.jpg">
+        <img src="pliki/10.jpg" alt="obrazy do sprzedaży" title="10.jpg">
+    </section>
+    <main>
+        <section id="lewy">
+            <h3>Zamówienia</h3>
+            <label for="obraz">Wybierz obraz: </label>
+            <input type="file" name="obraz" id="obraz" accept="image/jpeg"><br>
+            <label for="kopie">Liczba Kopii: </label>
+            <input type="number" name="kopie" id="kopie"><br>
+            <input type="radio" name="papier" id="blyszczacy" checked> <label for="blyszczacy">Papier Błyszczący</label><br>
+            <input type="radio" name="papier" id="matowy"> <label for="matowy">Papier Matowy</label><br>
+            <button type="button" onclick="dodaj()">Dodaj do koszyka</button>
+        </section>
+        <nav>
+            <ul>
+                <li><a href="regulamin.html">Regulamin</a></li>
+                <li><a href="uslugi.html">Usługi</a></li>
+                <li><a href="https://pixabay.com">Zdjęcia</a></li>
+            </ul>
+        </nav>
+        <section id="prawy">
+            <h3>Koszyk</h3>
+            <div id="koszyk">
+
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p>Autor stony: <em>Jan Dziąsło</em></p>
+    </footer>
+
+
+    <script>
+        function dodaj() {
+            var obraz = document.getElementById("obraz").files[0]
+            var kopie = document.getElementById("kopie").value
+            var blyszczacy = document.getElementById("blyszczacy").checked
+            var matowy = document.getElementById("matowy").checked
+
+            var cena_blysz = 1.5
+            var cena_mat =  2
+
+            console.log(obraz)
+
+            
+
+            if (blyszczacy === true) {
+                var wartosc_zamowienia = kopie * cena_blysz
+            } 
+            else if (matowy === true) {
+                var wartosc_zamowienia = kopie * cena_mat
+            }
+            
+            // obrazek w koszyku
+            const obrazek = document.createElement("img")
+            obrazek.src = "pliki/" + obraz.name
+            document.getElementById("koszyk").appendChild(obrazek)
+            
+            // liczba kopii w koszyku
+            const liczba = document.createElement("p")
+            liczba.innerText = "Liczba kopii: " + kopie
+            document.getElementById("koszyk").appendChild(liczba)
+
+            // cena w koszyku
+            const cena = document.createElement("p")
+            cena.innerText = "Cena: " + wartosc_zamowienia
+            document.getElementById("koszyk").appendChild(cena)
+            
+
+            const br = document.createElement("br")
+            document.getElementById("koszyk").appendChild(br)
+
+        }
+    </script>
+</body>
+</html>
