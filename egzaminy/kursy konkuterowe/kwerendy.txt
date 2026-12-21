@@ -1,0 +1,15 @@
+kw1
+
+SELECT kolor, material from produkt where wysokosc_buta > 10;
+
+kw2
+
+SELECT nazwa, cena, nazwa_kat from buty join kategorie on kategorie.id_kat=buty.id_kat;
+
+kw3
+
+CREATE USER "Marek"@localhost IDENTIFIED by "M@rek";
+
+kw4
+
+GRANT SELECT, UPDATE ON obuwie.produkt TO 'Marek'@'localhost'

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kursy komputerowe</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <img src="pliki10/baner.png" alt="kursy komputerowe">
+    </header>
+    
+    <nav>
+        <a href="index.html">Strona główna</a>
+        <a href="raty.html">Koszt rat</a>
+        <a href="https://moje-szkolenia.pl/">Nasz partner</a>
+    </nav>
+
+    <main>
+        <h3>Oblicz miesięczną ratę</h3>
+        <input type="checkbox" name="react" id="react" class="kontrolki">
+        <label for="react">Kurs React.js</label><br>
+        <input type="checkbox" name="js" id="js" class="kontrolki">
+        <label for="js">Kurs JavaScript</label><br>
+        <label for="liczba">Liczba rat:</label>
+        <input type="number" name="liczba" id="liczba" class="kontrolki"><br>
+        <select name="miasta" id="miasta" class="kontrolki">
+            <option value="Warszawa">Warszawa</option>
+            <option value="Katowice">Katowice</option>
+            <option value="Gdanski">Gdańsk</option>
+        </select><br>
+        <button type="button" onclick="raty()" class="kontrolki">Oblicz</button>
+        <p id="wynik">
+            <!-- wynik obliczania rat -->
+        </p>
+    </main>
+
+    <footer>
+        <p>Autor strony: Jan Dziąsło</p>
+    </footer>
+
+    <script>
+
+
+        function raty() {
+            var react = document.getElementById("react").checked
+            var js = document.getElementById("js").checked
+            var liczba_rat = document.getElementById("liczba").value
+            var miasto = document.getElementById("miasta").value
+            var wynik = document.getElementById("wynik")
+
+            var cena_react = 5000
+            var cena_js = 3000
+            if (react === true && js === true) {
+                var koszt_raty = (cena_react + cena_js) / liczba_rat
+                wynik.innerText = "Kurs odbędzie sie w " + miasto + ". Koszt całkowity: " + (cena_js + cena_react) + "zł. Płacisz " + liczba_rat + " rat po " + koszt_raty + " zł." 
+            } 
+            else if (react === true) {
+                var koszt_raty = cena_react / liczba_rat
+                wynik.innerText = "Kurs odbędzie sie w " + miasto + ". Koszt całkowity: " +  cena_react + "zł. Płacisz " + liczba_rat + " rat po " + koszt_raty + " zł." 
+            }
+            else if (js === true) {
+                var koszt_raty = cena_js / liczba_rat
+                wynik.innerText = "Kurs odbędzie sie w " + miasto + ". Koszt całkowity: " + cena_js  + "zł. Płacisz " + liczba_rat + " rat po " + koszt_raty + " zł." 
+            }
+            
+            else {
+                wynik.innerText = "Proszę wybrać kurs"
+            }
+            
+            
+
+        }
+    </script>
+</body>
+</html>
