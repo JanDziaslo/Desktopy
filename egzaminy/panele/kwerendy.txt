@@ -1,0 +1,15 @@
+kw1 
+
+SELECT imie, nazwisko from osoby WHERE imie like "a%";
+
+kw2
+
+SELECT zadanie, data FROM zadania WHERE zadanie LIKE "%mebli%" ORDER BY data;
+
+kw3
+
+SELECT nazwisko, COUNT(id_zadania) as "Liczba zadan" from osoby join zadania on osoby.id_osoba=zadania.osoba_id GROUP BY nazwisko;
+
+kw4
+
+ALTER TABLE `osoby` DROP `telefon`;

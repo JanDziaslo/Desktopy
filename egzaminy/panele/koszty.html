@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Montaż paneli podłogowych</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <img src="montaz_paneli.png" alt="firma usługowa">
+    </header>
+
+    <nav>
+        <a href="index.html">Strona Główna</a>
+        <a href="oferta.html">Oferta</a>
+        <a href="koszty.html">Kalkulator kosztów</a>
+    </nav>
+
+    <main>
+        <h1>Kalkulator kosztów montażu</h1>
+        <label for="szer">Szerokość pomieszczenia [m]: </label>
+        <input type="number" name="szer" id="szer">
+        <label for="wysok">Wysokość pomieszczenia [m]: </label>
+        <input type="number" name="wysok" id="wysok">
+        <p>Typ panelu</p>
+        <input type="radio" name="typ" id="laminowany" checked> <label for="laminowany">Panele laminowane</label><br>
+        <input type="radio" name="typ" id="winylowe"><label for="winylowe">Panele winylowe</label><br>
+        <input type="radio" name="typ" id="deska"><label for="deska">Deska podłogowa</label><br>
+        <button type="button" onclick="koszt()">Oblicz</button>
+        <p id="wynik">
+
+        </p>
+    </main>
+
+    <footer>
+        <h5>Autor strony: Jan Dziąsło</h5>
+    </footer>
+
+
+    <script>
+        function koszt() {
+            var szer = document.getElementById("szer").value
+            var wysok = document.getElementById("wysok").value
+            var laminowane = document.getElementById("laminowany").checked
+            var winylowe = document.getElementById("winylowe").checked
+            var deska = document.getElementById("deska").checked
+
+            var wynik = document.getElementById("wynik")
+
+            if (wysok === "") {
+                wynik.innerText = "Wprowadź poprawne dane."
+            } 
+            else if (szer === "") {
+                wynik.innerText = "Wprowadź poprawne dane."
+            }
+            else if (laminowane === true) {
+                var pole = wysok * szer
+                var koszt = pole  * 12
+                wynik.innerText = "Pole powiechrzni pomieszczenia: " + pole + ", koszt montażu " + koszt
+            }
+            else if (winylowe === true) {
+                var pole = wysok * szer
+                var koszt = pole  * 14
+                wynik.innerText = "Pole powiechrzni pomieszczenia: " + pole +", koszt montażu " + koszt
+            }
+            else if (deska === true) {
+                var pole = wysok * szer
+                var koszt = pole  * 18
+                wynik.innerText = "Pole powiechrzni pomieszczenia: " + pole +", koszt montażu " + koszt
+            } 
+            
+        }
+    </script>
+</body>
+</html>
