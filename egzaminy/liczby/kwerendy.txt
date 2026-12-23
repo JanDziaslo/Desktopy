@@ -1,0 +1,15 @@
+kw1
+
+SELECT pseudonim from zawodnicy WHERE data_zdobycia like "2020-07-%";
+
+kw2
+
+SELECT pseudonim, tytul FROM zawodnicy WHERE tytul != "";
+
+kw3
+
+SELECT pseudonim, klasa, ranking FROM zawodnicy ORDER BY `zawodnicy`.`ranking` ASC LIMIT 10
+
+kw4
+
+SELECT pseudonim, data_zdobycia, DATEDIFF(CURRENT_DATE(), data_zdobycia) as dni FROM zawodnicy WHERE tytul != "";
