@@ -1,0 +1,16 @@
+kw1
+
+SELECT imie, pensja from pracownicy where staz < 5;
+
+kw2
+
+SELECT AVG(pensja), nazwa from pracownicy join stanowiska on pracownicy.stanowiska_id=stanowiska.id GROUP BY nazwa;
+
+kw3
+
+SELECT imie, nazwisko, pensja from pracownicy WHERE pensja = (SELECT MAX(pensja) from pracownicy);
+
+kw4
+
+UPDATE `pracownicy` SET `staz` = (staz + 1);
+

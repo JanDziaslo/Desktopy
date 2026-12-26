@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Efekty obrazu</title>
+    <link rel="stylesheet" href="styl.css">
+</head>
+<body>
+    <header>
+        <h2>Efekty na obrazkach</h2>
+    </header>
+
+    <section id="pierwszy">
+        <img src="pliki12/pszczola.jpg" alt="pszczola na fioletowym kwiatku" id="pszczola"><br>
+        <input type="radio" name="pszczola" id="blur"> <label for="blur">Blur</label><br>
+        <input type="radio" name="pszczola" id="sepia"> <label for="sepia">Sepia</label><br>
+        <input type="radio" name="pszczola" id="negatyw"> <label for="negatyw">Negatyw</label><br>
+        <button onclick="pszczola()" type="button">Zastosuj</button><br>
+    </section>
+
+    <section id="drugi">
+        <img src="pliki12/pomarancza.jpg" alt="drzewo pomaranczy" id="pomarancza"><br>
+        <button onclick="pomarancza(0)" type="button">Kolorowy</button>
+        <button onclick="pomarancza(1)" type="button">Czarno-biały</button>
+    </section>
+
+    <section id="trzeci">
+        <img src="pliki12/owoce.jpg" alt="Kosz pełen owoców" id="owoce">
+        <input type="range" name="owoce" id="suwak_owoce" min="0" max="100" step="1" value="100"><br>
+        <button onclick="owoce()" type="button">Zastosuj</button>
+    </section>
+    
+    <section id="czwarty">
+        <img src="pliki12/zolw.jpg" alt="Żółw w wodzie" id="zolw">
+        <input type="range" name="zolw" id="suwak_zolw" min="0" max="250"><br>
+        <button onclick="zolw()" type="button">Zastosuj</button>
+    </section>
+
+    <footer>
+        <p><a href="http://www.css.com/" target="_blank">Zobacz inne efekty obrazu</a></p>
+        <p>Stronę wykonał: Jan Dziąsło</p>
+    </footer>
+    
+
+    <script>
+
+        function pszczola() {
+            var blur = document.getElementById("blur").checked
+            var sepia = document.getElementById("sepia").checked
+            var negatyw = document.getElementById("negatyw").checked
+            var pszczola = document.getElementById("pszczola")
+
+
+            if (blur === true) {
+                pszczola.style.filter = "blur(6px)"
+            }
+            else if (sepia === true) {
+                pszczola.style.filter = "sepia(100%)"
+            }
+            else if (negatyw === true) {
+                pszczola.style.filter = "invert(100%)"
+            }
+        }
+
+        function pomarancza(przycisk) {
+            var pomarancza = document.getElementById("pomarancza")
+
+            if (przycisk === 0) (
+                pomarancza.style.filter = "grayscale(0%)"
+            )
+            else if (przycisk === 1) {
+                pomarancza.style.filter = "grayscale(100%)"
+            }
+        }
+
+        function owoce() {
+            var suwak_owoce = document.getElementById("suwak_owoce").value
+            var owoce = document.getElementById("owoce")
+
+            owoce.style.filter = "opacity(" + suwak_owoce + "%)"
+        }
+
+        function zolw() {
+            var suwak_zolw = document.getElementById("suwak_zolw").value
+            var zolw = document.getElementById("zolw")
+
+            zolw.style.filter = "brightness(" + suwak_zolw + "%)"
+        }
+    </script>
+</body>
+</html>
