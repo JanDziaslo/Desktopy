@@ -1,0 +1,15 @@
+kw1
+
+SELECT imie, kolor, cena from klienci WHERE topklient = 1;
+
+kw2
+
+SELECT imie, cena from klienci WHERE termin LIKE "2024-05-23%";
+
+kw3
+
+SELECT imie, kolor, ksztalt from klienci join ksztalty on klienci.ksztalty_id=ksztalty.id WHERE ksztalt= "migdał";
+
+kw4
+
+ALTER TABLE `wzory` ADD `doplata` INT AFTER `wzor`;
