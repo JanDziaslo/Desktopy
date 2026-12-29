@@ -1,0 +1,15 @@
+kw1
+
+SELECT model from produkt;
+
+kw2
+
+SELECT buty.model, nazwa, cena, nazwa_pliku FROM buty JOIN produkt on buty.model=produkt.model;
+
+kw3
+
+SELECT buty.nazwa, cena, kolor, kod_produktu, material, nazwa_pliku from buty join produkt on buty.model=produkt.model WHERE produkt.model="P-59-03";
+
+kw4
+
+INSERT INTO `kategorie` (`nazwa_kat`) VALUES ('Sandały');
