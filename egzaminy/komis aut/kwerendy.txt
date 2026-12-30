@@ -1,0 +1,15 @@
+kw1
+
+SELECT nazwa from marki;
+
+kw2
+
+SELECT model, rocznik, przebieg, paliwo, cena, zdjecie from samochody WHERE id=10;
+
+kw3
+
+SELECT nazwa, model, rocznik, cena, zdjecie from samochody JOIN marki on samochody.marki_id=marki.id WHERE wyrozniony=1 LIMIT 4;
+
+kw4
+
+SELECT model, cena, zdjecie from samochody JOIN marki on samochody.marki_id=marki.id WHERE nazwa = "Audi";
