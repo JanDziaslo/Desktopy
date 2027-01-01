@@ -1,0 +1,15 @@
+kw1
+
+SELECT lower(nazwa) FROM wojewodztwa;
+
+kw2
+
+SELECT COUNT(*) FROM miasta WHERE id_wojewodztwa = 1;
+
+kw3
+
+SELECT miasta.nazwa, wojewodztwa.nazwa from miasta join wojewodztwa on wojewodztwa.id=miasta.id_wojewodztwa WHERE miasta.nazwa LIKE "Lu%" ORDER by miasta.nazwa ASC;
+
+kw4
+
+SELECT wojewodztwa.nazwa, COUNT(miasta.nazwa) as "Liczba miast" from wojewodztwa JOIN miasta ON wojewodztwa.id=miasta.id_wojewodztwa GROUP BY wojewodztwa.nazwa;

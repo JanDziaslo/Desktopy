@@ -1,0 +1,51 @@
+* {
+    font-family: Helvetica;
+}
+
+body {
+    background-color: lightsalmon;
+    text-align: center;
+}
+
+#lewy1 {
+    width: 30%;
+    height: 400px;
+    float: left;
+}
+
+#lewy2 {
+    background-color: darksalmon;
+    width: 30%;
+    height: 100px;
+    clear: both;
+}
+
+#prawy {
+    background-color: darksalmon;
+    width: 70%;
+    height: 500px;
+    overflow: auto;
+}
+
+img {
+    width: 100%;
+}
+
+#filtr {
+    font-style: italic;
+    font-size: 200%;
+    padding: 10px;
+}
+
+#filtr:hover {
+    color: ghostwhite;
+}
+
+table, td {
+    border: dotted 1px maroon;
+}
+
+table {
+    width: 70%;
+    margin: auto;
+}
